@@ -1,2 +1,2 @@
-[[Git Forking Workflow]]
-[[Gradle, Travis CI, and OSSRH]]
+### [[Git Forking Workflow]]
+### [[Gradle, Travis CI, and OSSRH]]
