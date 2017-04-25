@@ -10,4 +10,4 @@ Suppose we have an existing project, project A. We want to split it into 2 proje
 
 Merge project
 
-git pull <another-project> <branch> --allow-unrelated-histories
+git pull \<another-project\> \<branch\> --allow-unrelated-histories
