@@ -4,9 +4,9 @@ The main advantage of the forking workflow is to keep the main repo safe and cle
 
 Typically the main repo hooks up directly to **deployments**. On the main repo, the following are expected:
 
-1. Th master branch
-2. Release tags (and/or a release branch)
-3. Patches
+1. The master branch
+2. The release branch (and/or release tags)
+3. Patches made on the release branch and merged back to the master branch
 
 Whereas a fork focuses on **development**:
 
