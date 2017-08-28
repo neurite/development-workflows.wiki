@@ -53,7 +53,7 @@ Note it recommends to always create a new branch for new development work. That 
 
 The idea is that the master branch is hooked to the integration stack. Commits to the master branch are automatically deployed to the integration stack and are continuously tested.
 
-Whereas the release (or staging) branch is hooked to the staging stack. Specific commits on the master branch are hand-picked to merge into the release branch. They are automatically deployed to the staging stack as release candidates.
+Whereas the release (or staging) branch is hooked to the staging stack. Specific commits on the master branch can be hand-picked to merge into the release branch. They are automatically deployed to the staging stack as release candidates.
 
 Merging to release is fast-forward only `git merge --ff-only <commit>`.
 
