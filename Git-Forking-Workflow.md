@@ -51,6 +51,8 @@ Note it recommends to always create a new branch for new development work. That 
 
 ## Release
 
+### Release to staging
+
 The idea is that the master branch is hooked to the integration stack. Commits to the master branch are automatically deployed to the integration stack and are continuously tested.
 
 Whereas the release (or staging) branch is hooked to the staging stack. Specific commits on the master branch can be hand-picked to merge into the release branch. They are automatically deployed to the staging stack as release candidates.
@@ -59,6 +61,68 @@ Merging to release is fast-forward only `git merge --ff-only <commit>`.
 
 A release branch makes it easier to receive hot patches. Patch is made on the release branch and merged back to the master branch.
 
-### Resources
+On a machine devoted to managing releases, or on a local dev box:
+
+1. Manage the projects' source in the `~/Workspace` folder, the same as local development, but name the project folder `<project>-staging`:
+```bash
+$ ls -1 ~/Workspace
+  <project1>-staging
+  <project2>-staging
+  ...
+```
+
+2. For any project, the remote is the "main" remote (i.e. the team's remote):
+```bash
+$ git remote -v
+  main  https://<usr>@github.com/<team>/<project>.git (fetch)
+  main  https://<usr>@github.com/<team>/<project>.git (push)
+```
+
+3. It has the master branch and the staging branch and the local branches are set to track respective remote branches:
+```bash
+$ git branch -a
+    master
+  * staging
+    remotes/main/master
+    remotes/main/staging
+```
+
+4. The steps to release is as following:
+```bash
+# Fetch from remote
+$ git fetch main
+
+# Update the local master branch
+$ git checkout master
+$ git merge --ff-only main/master
+
+# Update the local staging branch
+$ git checkout staging
+$ git merge --ff-only master
+
+# Push to remote staging
+$ git push main staging
+```
+
+When updating the local staging branch, can pick a particular commit:
+```bash
+$ git merge --ff-only 27df7f3
+```
+
+### Release to production
+
+Releasing to production usually do not build the source any more. Unlike staging, there is no production branch. Production deployment deploys the build artifact.
+
+#### Release to Maven central
+
+Assuming you have created account with OSSRH and they accept published artifacts from you. Assuming you have set up Maven (or Gradle) and Travis CI for that.
+
+One action of releasing to the staging branch is that Travis CI will upload the staging artifacts to OSSRH. Read the Travis CI log and make sure the artifacts have been successfully uploaded.
+
+Log in to [OSSRH](https://oss.sonatype.org/). Check the staging repositories on the Nexus Repository Manager. One of the staging bundles should be yours. Check its content and make sure it is good. Click the "Close" button. This will trigger OSS for a sanity check. If the check passes, the "Release" button will be enabled. Click the "Release" button will release the code to Maven central.
+
+![](images/oss)
+
+## Resources
 
 1. [git-merge](https://git-scm.com/docs/git-merge) -- must read
