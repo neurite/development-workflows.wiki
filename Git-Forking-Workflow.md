@@ -121,7 +121,7 @@ One action of releasing to the staging branch is that Travis CI will upload the 
 
 Log in to [OSSRH](https://oss.sonatype.org/). Check the staging repositories on the Nexus Repository Manager. One of the staging bundles should be yours. Check its content and make sure it is good. Click the "Close" button. This will trigger OSS for a sanity check. If the check passes, the "Release" button will be enabled. Click the "Release" button will release the code to Maven central.
 
-![](images/oss)
+![](https://github.com/neurite/development-workflows/blob/master/oss.png)
 
 ## Resources
 
