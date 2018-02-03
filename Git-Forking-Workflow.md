@@ -6,6 +6,8 @@
 2. [Setup](#setup)
 3. [Development](#development)
 4. [Release](#release)
+    1. [Release to staging](#release-to-staging)
+    2. [Release to production](#release-to-production)
 
 ## Overview
 
