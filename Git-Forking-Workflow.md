@@ -17,7 +17,7 @@ Typically the main repo hooks up directly to **deployment**. On the main repo, t
 
 1. The master branch
 2. The release branch (and/or release tags)
-3. Patches made on the release branch and merged back to the master branch
+3. Hot patches made on the release branch and merged back to the master branch
 
 Whereas a fork focuses on **development**:
 
@@ -26,7 +26,7 @@ Whereas a fork focuses on **development**:
 
 Here is what I call "the git triangle":
 
-(To be inserted.)
+![](https://github.com/neurite/development-workflows/blob/master/git-triangle.png)
 
 ## Setup
 
