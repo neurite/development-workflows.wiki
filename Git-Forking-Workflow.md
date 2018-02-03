@@ -1,8 +1,17 @@
 # Git Forking Workflow
 
+## Table of Contents
+
+1. [Overview](#overview)
+2. [Setup](#setup)
+3. [Development](#development)
+4. [Release](#release)
+
+## Overview
+
 The main advantage of the forking workflow is to keep the main repo safe and clean. Safe as direct pushes to the main repo are disallowed. Only pull requests can be merged by team members into the main repo. Clean as the main repo keeps only a single-thread of history on the master branch free of noises.
 
-Typically the main repo hooks up directly to **deployments**. On the main repo, the following are expected:
+Typically the main repo hooks up directly to **deployment**. On the main repo, the following are expected:
 
 1. The master branch
 2. The release branch (and/or release tags)
@@ -12,6 +21,10 @@ Whereas a fork focuses on **development**:
 
 1. Master branch in sync with that of the main repo
 2. Dev (or feature) branches
+
+Here is what I call "the git triangle":
+
+(To be inserted.)
 
 ## Setup
 
